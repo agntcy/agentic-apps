@@ -14,7 +14,7 @@ import (
 
 	"observability_app/internal"
 
-	slim "github.com/agntcy/slim-bindings-go"
+	slim "github.com/agntcy/slim-bindings-go/v3"
 
 	"github.com/agntcy/slim-otel/slimconfig"
 )
@@ -61,10 +61,10 @@ func main() {
 	maxRetries := uint32(10)
 	sessionConfig := slim.SessionConfig{
 		SessionType: slim.SessionTypeGroup,
-		EnableMls:   false, // Disable MLS for simplicity
-		MaxRetries:  &maxRetries,
-		Interval:    &interval,
-		Metadata:    make(map[string]string),
+		// MlsSettings left nil: MLS is disabled for simplicity
+		MaxRetries: &maxRetries,
+		Interval:   &interval,
+		Metadata:   make(map[string]string),
 	}
 
 	session, err := app.CreateSessionAndWait(sessionConfig, channelNameParsed)
@@ -172,10 +172,10 @@ func main() {
 					}
 
 					// Reset flags so we can handle future alerts
-				specialAgentInvited = false
-				alertFired = false
-				samplesOverThreshold = 0
-				log.Info("Monitor reset - ready for next alert")
+					specialAgentInvited = false
+					alertFired = false
+					samplesOverThreshold = 0
+					log.Info("Monitor reset - ready for next alert")
 				}
 				continue
 			}
