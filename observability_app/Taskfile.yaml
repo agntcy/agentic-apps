@@ -45,7 +45,7 @@ tasks:
       - ./ocb --config builder-config.yaml --skip-compilation
       - echo "Setting up SLIM bindings..."
       - cd {{.COLLECTOR_OUTPUT}} && go mod download
-      - cd {{.COLLECTOR_OUTPUT}} && go run github.com/agntcy/slim-bindings-go/cmd/slim-bindings-setup
+      - cd {{.COLLECTOR_OUTPUT}} && go run github.com/agntcy/slim-bindings-go/v3/cmd/slim-bindings-setup
       - echo "Compiling with CGO enabled..."
       - cd {{.COLLECTOR_OUTPUT}} && CGO_ENABLED=1 go build -trimpath -o slim-otelcol -ldflags="-s -w"
       - echo "Collector built successfully at {{.COLLECTOR_OUTPUT}}/slim-otelcol"

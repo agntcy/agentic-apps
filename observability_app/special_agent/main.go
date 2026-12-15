@@ -20,7 +20,7 @@ import (
 
 	"github.com/agntcy/slim-otel/slimconfig"
 
-	slim "github.com/agntcy/slim-bindings-go"
+	slim "github.com/agntcy/slim-bindings-go/v3"
 )
 
 const (
