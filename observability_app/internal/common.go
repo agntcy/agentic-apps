@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	slim "github.com/agntcy/slim-bindings-go"
+	slim "github.com/agntcy/slim-bindings-go/v3"
 	"github.com/agntcy/slim-otel/slimconfig"
 	"go.opentelemetry.io/collector/pdata/pmetric"
 	"go.uber.org/zap"
