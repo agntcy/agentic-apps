@@ -56,7 +56,16 @@ dependencies = [
 exclude-newer = "7 days"
 exclude-newer-package = { agntcy-dir = false, certifi = false }
 # filelock<4.2.1 has CVE-2026-112940; litellm still caps filelock<4.0, so override it.
-override-dependencies = ["protobuf>=7.35.0,<8", "filelock>=4.2.1,<5"]
+# google-adk 1.x caps opentelemetry-api/sdk<=1.41.1, which has GHSA-xcq7-p3pf-p88h and
+# GHSA-mf5v-w3w3-f6cg (fixed in 1.45.2); 1.46+ drops the get_logger(instrumenting_module_name=) kwarg google-adk 1.x
+# uses at import time, so stay on the 1.45 line until google-adk is upgraded.
+override-dependencies = [
+    "protobuf>=7.35.0,<8",
+    "filelock>=4.2.1,<5",
+    "opentelemetry-api>=1.45.2,<1.46",
+    "opentelemetry-sdk>=1.45.2,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2,<1.46",
+]
 
 [project.optional-dependencies]
 dev = [
