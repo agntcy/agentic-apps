@@ -22,4 +22,12 @@ dependencies = [
 # The MCP client API used by this agent is compatible with the patched release.
 [tool.uv]
 exclude-newer = "7 days"
-override-dependencies = ["mcp>=1.29.1,<2"]
+# google-adk 1.x caps opentelemetry-api/sdk<=1.41.1, which has GHSA-xcq7-p3pf-p88h and
+# GHSA-mf5v-w3w3-f6cg (fixed in 1.45.2); 1.46+ drops the get_logger(instrumenting_module_name=) kwarg google-adk 1.x
+# uses at import time, so stay on the 1.45 line until google-adk is upgraded.
+override-dependencies = [
+    "mcp>=1.29.1,<2",
+    "opentelemetry-api>=1.45.2,<1.46",
+    "opentelemetry-sdk>=1.45.2,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2,<1.46",
+]

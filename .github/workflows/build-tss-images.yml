@@ -11,6 +11,8 @@
 # Triggers:
 #   - Push to main branch (tags as 'latest')
 #   - Push tags matching 'v*' (tags as version number)
+#   - Nightly rebuild of main (picks up upstream OS package security fixes
+#     before the 03:00 UTC Container Security Scan)
 #   - Manual workflow dispatch
 
 name: Build Tourist Scheduling Images
@@ -29,6 +31,10 @@ on:
       - main
     paths:
       - 'tourist_scheduling_system/**'
+  schedule:
+    # Rebuild nightly so base-image / OS package fixes reach the published
+    # images even when no application code changed.
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       tag:
@@ -86,15 +92,15 @@ jobs:
           - name: frontend
             dockerfile: containers/frontend/Dockerfile
             context: tourist_scheduling_system
-            refresh-system-packages: false
+            refresh-system-packages: true
           - name: guide-agent
             dockerfile: containers/guide/Dockerfile
             context: tourist_scheduling_system
-            refresh-system-packages: false
+            refresh-system-packages: true
           - name: tourist-agent
             dockerfile: containers/tourist/Dockerfile
             context: tourist_scheduling_system
-            refresh-system-packages: false
+            refresh-system-packages: true
 
     steps:
       - name: Checkout repository
@@ -105,7 +111,7 @@ jobs:
 
       - name: Log in to GitHub Container Registry
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v4.2.0
+        uses: docker/login-action@v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
